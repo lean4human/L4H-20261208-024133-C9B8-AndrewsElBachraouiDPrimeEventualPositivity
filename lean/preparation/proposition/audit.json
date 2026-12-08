@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 all summands have strictly positive order. The reciprocal exponent is always at least 3.",
+      "clause": "coefficient",
+      "conclusion": "The finite expression in dCoeff therefore selects the original coefficient of degree n over ℤ.",
+      "definitions": "In equation (1.3) the summand is q to the power m(2j+2), multiplied by the two even-step numerator products beginning at degrees 2j+4 and 2j+2+2k and by the squared reciprocal beginning at degree 2j+3.",
+      "dependencies": "Mathlib power series provide coefficients, multiplication and natural powers. The geometric coefficients are 1 in the multiples of a positive exponent and 0 elsewhere.",
+      "hypotheses": "Since m≥1, a summand with j>n starts above degree n. Every product or reciprocal factor with i>n is 1 modulo q^(n+1).",
+      "nonvacuity": "The coefficient construction is defined at each natural index, including every index later quantified in the target.",
+      "quantifiers": "The coefficient index n ranges over ℕ, and the defining series has the positive integer parameters k and m.",
+      "scope_and_credit": "Andrews and El Bachraoui define the D-prime family in §1, equation (1.3), and give its signed partition interpretation in §3, equation (3.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair (2,1) and every pair with m=1 or k=m+1 are included. The condition excludes m=0, equality k=m, and k<m.",
+      "clause": "parameters",
+      "conclusion": "The implication requires the eventual claim for each admissible pair.",
+      "definitions": "The natural numbers satisfying 1≤m and m<k represent the positive integer pairs in the original family.",
+      "dependencies": "The only parameter restrictions are the positive lower bound and the strict ordering.",
+      "hypotheses": "The order k>m is expressed by m<k, with the positive lower bound on m stated explicitly.",
+      "nonvacuity": "The domain contains (2,1) and arbitrarily large admissible parameter pairs.",
+      "quantifiers": "Universal quantifiers over k and m precede all degree and threshold quantifiers.",
+      "scope_and_credit": "Theorem 5 supplies the pair (2,1) in the source. The full pairwise assertion is Conjecture 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=0 the required tail is all natural numbers. A witness N of any finite size gives an infinite tail.",
+      "clause": "threshold",
+      "conclusion": "The tail includes n=N and every larger natural number of either parity.",
+      "definitions": "Eventually at the natural-number indices means the property holds on the tail from some natural threshold N.",
+      "dependencies": "The source uses eventual positivity for a fixed pair of positive integer parameters.",
+      "hypotheses": "The only hypotheses preceding the threshold are 1≤m and m<k.",
+      "nonvacuity": "For every natural N, the admissible n include N and N+t for every natural t.",
+      "quantifiers": "A threshold is chosen after fixing k and m, followed by universal quantification over n.",
+      "scope_and_credit": "The target records a threshold per pair, as stated by Andrews and El Bachraoui’s Conjecture 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every degree in the tail is included, and a zero coefficient satisfies the conclusion.",
+      "clause": "nonnegativity",
+      "conclusion": "The coefficient inequality in ℤ is weak nonnegativity, including a zero coefficient.",
+      "definitions": "Section 1 defines a positive power series by a_n≥0 at each natural coefficient index.",
+      "dependencies": "The upstream dCoeff is definitionally equal to the frozen coefficient function. The fixed upstream theorem typechecks at the frozen target.",
+      "hypotheses": "The frozen implication uses the tail bound N≤n after the original parameter conditions.",
+      "nonvacuity": "The sign conclusion is substantive. By equation (3.1) the coefficient equals the even-parity count minus the odd-parity count.",
+      "quantifiers": "The requirement applies to every natural n with N≤n.",
+      "scope_and_credit": "The original authors receive attribution for Conjecture 5 and Theorem 5. The complete all-parameter formal proof is credited to the pinned trureturing declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8b04e04311c9027b8026b295f55276c5239bcf7dbd4d821a869e8906c5ea10b",
+  "repository": "lean4human/L4H-20261208-024133-C9B8-AndrewsElBachraouiDPrimeEventualPositivity",
+  "reviewer_operation": "site-review-wABz1k42tLxr3MJ_JSS-ELIts4KYvW8Rs_-s6ywnFBE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed PDF of arXiv:2507.09276v1 and matched §3, Conjecture 5 against the frozen manuscript, bilingual registry readings and exact Target.lean. Section 1 supplies the positive integer domain, equation (1.3) and the weak coefficient sign. The degree-preserving truncation, pair-dependent threshold and inclusive tail encode the entire assertion. Theorem 5 and the trureturing result are credited in their respective scopes. The catalog review found this object and three distinct neighboring conjectures from the same paper.",
+  "source_digest": "0acd687917be52fab1c21a6d7085d14b9ea019c9f8f07f7a5b195c87bcbd8b1a",
+  "target_id": "proposition"
+}

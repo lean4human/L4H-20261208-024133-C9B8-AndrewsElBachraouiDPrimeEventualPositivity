@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $k$ and $m$, define $D'(k,m,n)$ by the formal power series in equation (1.3).",
+      "id": "coefficient",
+      "lean_fragment": "PowerSeries.coeff n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each pair $k>m\\ge1$",
+      "id": "parameters",
+      "lean_fragment": "∀ k m : ℕ, 1 ≤ m → m < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a natural number $N=N(k,m)$",
+      "id": "threshold",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $D'(k,m,n)\\ge0$ for every natural number $n\\ge N$.",
+      "id": "nonnegativity",
+      "lean_fragment": "0 ≤ AndrewsElBachraouiConjFive.dCoeff k m n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b8b0a49a64a7d384fee622829d1a0f0bb20f2c06",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for eventual coefficient nonnegativity for each positive integer pair k>m, with a threshold that may depend on both parameters and applies to every degree at or above it.",
+      "credit": "George E. Andrews and Mohamed El Bachraoui posed Conjecture 5 in arXiv:2507.09276v1 (2025) and proved the case (2,1) in Theorem 5. The fixed trureturing revision e06a13acafb2078b0f9de23b9d7aeb845b287ea0 supplies the full formal proof in AndrewsElBachraouiFive.result.",
+      "motivation": "The two-color partition interpretation in equation (3.1) turns a coefficient sign into a comparison of the parity counts of even parts strictly above the smallest part.",
+      "statement": "For positive integers $k$ and $m$, define $D'(k,m,n)$ by the formal power series in equation (1.3).\n\n$$\\sum_{n\\ge 0}D'(k,m,n)q^n=\\sum_{j\\ge 0}q^{m(2j+2)}\\frac{(q^{2j+4};q^2)_\\infty(q^{2j+2+2k};q^2)_\\infty}{(q^{2j+3};q^2)_\\infty^2}.$$\n\nProve that for each pair $k>m\\ge1$ there exists a natural number $N=N(k,m)$ such that $D'(k,m,n)\\ge0$ for every natural number $n\\ge N$.",
+      "title": "Andrews and El Bachraoui’s Conjecture 5 on eventual positivity of the D-prime q-series"
+    },
+    "zh": {
+      "contribution": "对每一对正整数 k>m，目标要求系数最终非负。阈值可以依赖 k 和 m，并适用于从该阈值起的全部自然数指标。",
+      "credit": "George E. Andrews 和 Mohamed El Bachraoui 在 arXiv:2507.09276v1（2025）第 3 节提出猜想 5，并在定理 5 中证明 (2,1) 的情形。trureturing 固定提交 e06a13acafb2078b0f9de23b9d7aeb845b287ea0 的 AndrewsElBachraouiFive.result 给出全参数形式化证明。",
+      "motivation": "按式 (3.1)，系数符号比较的是双色分拆中大于最小部件的偶数部件个数的奇、偶两类计数。",
+      "statement": "对正整数 $k,m$，以式 (1.3) 的形式幂级数定义系数 $D'(k,m,n)$。\n\n$$\\sum_{n\\ge 0}D'(k,m,n)q^n=\\sum_{j\\ge 0}q^{m(2j+2)}\\frac{(q^{2j+4};q^2)_\\infty(q^{2j+2+2k};q^2)_\\infty}{(q^{2j+3};q^2)_\\infty^2}.$$\n\n证明对每一对 $k>m\\ge1$，存在自然数 $N=N(k,m)$，使所有满足 $n\\ge N$ 的自然数 $n$ 都有 $D'(k,m,n)\\ge0$。",
+      "title": "D′ q-级数系数的最终非负性（Andrews 与 El Bachraoui 猜想 5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-024133-C9B8-AndrewsElBachraouiDPrimeEventualPositivity",
+  "review_scope": {
+    "boundary_cases": "Includes (2,1), m=1 and k=m+1, along with n=N, both index parities and zero coefficients.",
+    "correspondence": {
+      "conclusion": "For each admissible pair a natural threshold N exists, and all natural n with N≤n have nonnegative D-prime coefficient.",
+      "correspondence": "The original coefficient and Lean coefficient agree because j>n contributes above degree n and all factors with i>n are 1 through degree n. The Lean quantifier order permits N(k,m). The weak order encodes the paper’s definition of positive.",
+      "definitions": "PowerSeries ℤ implements the formal series of equation (1.3). The monomial prefactor, two numerator products and inverse-square denominator agree through degree n with the finite products in dCoeff.",
+      "hypotheses": "The implications 1≤m and m<k encode the original positive integer parameter pair with k>m.",
+      "reviewer": "site-review-wABz1k42tLxr3MJ_JSS-ELIts4KYvW8Rs_-s6ywnFBE",
+      "scope": "The statement covers all k>m≥1 and all indices in the tail. Theorem 5 covers the special pair (2,1), and Conjectures 2, 3 and 4 are distinct catalog entries.",
+      "source_statement": "Section 3, p. 4, Conjecture 5 of arXiv:2507.09276v1 says that if k>m, the D-prime series is eventually positive. Section 1 defines the series and positivity, and states that the parameters are positive integers."
+    },
+    "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Basic. The proof adapter imports the pinned upstream module and applies its result at the definitionally equal target. Lean 4.35.0 and the topic’s pinned Mathlib revision were checked against the existing dependency cache.",
+    "domains": "Natural k,m with 1≤m<k match the positive integer parameter domain. The coefficient index and threshold are natural numbers, and signed coefficients lie in ℤ.",
+    "nonvacuity": "The source domain has infinitely many admissible pairs. Every chosen natural threshold has infinitely many degrees at or above it.",
+    "preparer": "site-publication-b8b0a49a64a7d384fee622829d1a0f0bb20f2c06",
+    "reviewer": "site-review-wABz1k42tLxr3MJ_JSS-ELIts4KYvW8Rs_-s6ywnFBE",
+    "source_sha256": "0acd687917be52fab1c21a6d7085d14b9ea019c9f8f07f7a5b195c87bcbd8b1a",
+    "target_digest": "4db328f14d4d3d96e5a2fb6339768b98c39aaadb2972890785b997c9b0130c54"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "arXiv:2507.09276v1, §3, Conjecture 5, p. 4. Equation (1.3) and the definition of positivity appear in §1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Andrews and El Bachraoui posed the full conjecture and proved nonnegativity at all degrees for (k,m)=(2,1) in Theorem 5. trureturing proves the full assertion in AndrewsElBachraouiFive.result at revision e06a13acafb2078b0f9de23b9d7aeb845b287ea0.",
+    "revision": "b8b0a49a64a7d384fee622829d1a0f0bb20f2c06",
+    "sha256": "0acd687917be52fab1c21a6d7085d14b9ea019c9f8f07f7a5b195c87bcbd8b1a"
+  },
+  "source_digest": "0acd687917be52fab1c21a6d7085d14b9ea019c9f8f07f7a5b195c87bcbd8b1a",
+  "sources": {
+    "README.md": {
+      "sha256": "0acd687917be52fab1c21a6d7085d14b9ea019c9f8f07f7a5b195c87bcbd8b1a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\nopen PowerSeries\n\n/-- The geometric series with terms at the nonnegative multiples of a positive degree. -/\nnoncomputable def AndrewsElBachraouiConjFive.geom (d : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk fun t => if d ∣ t then 1 else 0\n\n/-- The coefficient of degree `n` in equation (1.3), retaining indices `j, i ≤ n`. -/\nnoncomputable def AndrewsElBachraouiConjFive.dCoeff (k m n : ℕ) : ℤ :=\n  PowerSeries.coeff n\n    (∑ j ∈ Finset.range (n + 1), X ^ (m * (2 * j + 2)) *\n      ∏ i ∈ Finset.range (n + 1),\n        ((1 - X ^ (2 * j + 4 + 2 * i)) * (1 - X ^ (2 * j + 2 + 2 * k + 2 * i)) *\n          AndrewsElBachraouiConjFive.geom (2 * j + 3 + 2 * i) ^ 2))\n\n/-- Andrews and El Bachraoui, arXiv:2507.09276v1, §3, Conjecture 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k m : ℕ, 1 ≤ m → m < k →\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 0 ≤ AndrewsElBachraouiConjFive.dCoeff k m n\n",
+    "state": "preparing",
+    "target_digest": "4db328f14d4d3d96e5a2fb6339768b98c39aaadb2972890785b997c9b0130c54"
+  },
+  "target_id": "proposition"
+}
